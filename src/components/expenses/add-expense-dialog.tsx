@@ -452,7 +452,7 @@ export function AddExpenseDialog({
       title="Add Expense"
       description="Create a new shared expense for this group."
     >
-      <form onSubmit={handleValidatedSubmit(handleValidSubmit, handleInvalidSubmit)} className="space-y-4">
+      <form onSubmit={handleValidatedSubmit(handleValidSubmit, handleInvalidSubmit)} className="space-y-4" aria-label="Add Expense Form">
         {isRestored && (
           <div className="flex items-center justify-between rounded-xl border-3 border-ink bg-butter p-3 text-sm font-bold text-ink shadow-brutal-sm">
             <span>Restored draft from previous session</span>
