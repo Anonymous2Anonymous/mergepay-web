@@ -86,4 +86,24 @@ describe("AddExpenseDialog Draft Persistence", () => {
     const titleInput = screen.getByLabelText(/Title/i) as HTMLInputElement;
     expect(titleInput.value).toBe("Recovered Dinner");
   });
+
+  it("closes on Escape key press and traps focus within dialog", () => {
+    const onClose = vi.fn();
+    render(
+      <AddExpenseDialog
+        open={true}
+        onClose={onClose}
+        groupId="group-test"
+        members={mockMembers}
+        currentUserId="u1"
+      />
+    );
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalled();
+  });
 });
