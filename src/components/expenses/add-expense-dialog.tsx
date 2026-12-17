@@ -345,6 +345,13 @@ export function AddExpenseDialog({
       if (!map[key]) {
         map[key] = issue.message;
       }
+      // Also map nested path keys like shares to support specific subfield error display
+      if (issue.path.length > 1) {
+        const nestedKey = issue.path.join(".");
+        if (!map[nestedKey]) {
+          map[nestedKey] = issue.message;
+        }
+      }
     }
     return map;
   }, [validationResult]);
@@ -698,7 +705,9 @@ export function AddExpenseDialog({
           onChange={handleSplitChange}
         />
 
-        <FieldError id="expense-shares-error" badge="Split">{getError("shares")}</FieldError>
+        <FieldError id="expense-shares-error" badge="Split">
+          {getError("shares") || Object.keys(fieldErrors).find(k => k.startsWith("shares.")) ? fieldErrors[Object.keys(fieldErrors).find(k => k.startsWith("shares."))!] : undefined}
+        </FieldError>
 
         <CurrencyTicker assetCode={asset.code} amount={amount || undefined} />
 
