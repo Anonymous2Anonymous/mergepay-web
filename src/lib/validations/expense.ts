@@ -99,7 +99,13 @@ export const expenseFormSchema = z
       .trim()
       .min(1, "Amount is required")
       .regex(/^\d+(?:\.\d{1,7})?$/, `${PLAIN_NUMBER} with at most 7 decimal places`) // strict positive decimal with up to 7 decimal places
-      .refine((val) => { const num = parseFloat(val); return !isNaN(num) && num > 0; }, "Amount must be greater than zero")
+      .refine((val) => {
+        const num = parseFloat(val);
+        if (isNaN(num) || num <= 0) return false;
+        const [whole, frac = ""] = val.trim().split(".");
+        if (frac.length > 7) return false;
+        return true;
+      }, "Amount must be a positive number with at most 7 decimal places")
       // The payload gate (`expenseCreationSchema`) rejects anything above the
       // int64 stroop ceiling; enforce it here too so the field is flagged
       // inline instead of failing only after submit.
