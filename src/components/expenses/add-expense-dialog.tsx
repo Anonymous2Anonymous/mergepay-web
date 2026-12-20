@@ -88,7 +88,7 @@ export function AddExpenseDialog({
       assetCode: "XLM",
       payerUserId: currentUserId,
       splitType: "equal",
-      shares: members.map((m) => ({ userId: m.userId, weight: 1 })),
+      shares: members.map((m) => ({ userId: m.userId })),
       memo: "",
     },
   });
